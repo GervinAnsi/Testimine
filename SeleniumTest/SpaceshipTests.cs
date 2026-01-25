@@ -13,10 +13,8 @@ namespace SeleniumTest
         {
             GoToSpaceshipIndex();
 
-            // Click "Create" link to go to the create page
             Driver.FindElement(By.LinkText("Create")).Click();
 
-            // Fill the form
             Driver.FindElement(By.Id("Name")).SendKeys("TestShip");
             Driver.FindElement(By.Id("Classification")).SendKeys("Explorer");
             var builtDate = Driver.FindElement(By.Id("BuiltDate"));
@@ -25,7 +23,6 @@ namespace SeleniumTest
             Driver.FindElement(By.Id("Crew")).SendKeys("12");
             Driver.FindElement(By.Id("EnginePower")).SendKeys("90000");
 
-            // Click submit input
             Driver.FindElement(By.CssSelector("input[type='submit'][value='Create']")).Click();
         }
 
@@ -62,7 +59,7 @@ namespace SeleniumTest
 
             var firstRow = WaitForFirstRow();
             var cells = firstRow.FindElements(By.CssSelector("td"));
-            var name = cells[1].Text; // Name column
+            var name = cells[1].Text; 
 
             Assert.That(name, Is.EqualTo("TestShip"));
         }
@@ -81,7 +78,6 @@ namespace SeleniumTest
 
             Driver.FindElement(By.CssSelector("input[type='submit'][value='Create']")).Click();
 
-            // Still on Create page
             Assert.That(
                 Driver.Url.ToLower(),
                 Does.Contain("create").Or.Contain("add")
@@ -115,7 +111,7 @@ namespace SeleniumTest
             GoToSpaceshipIndex();
             var firstRow = WaitForFirstRow();
             var cells = firstRow.FindElements(By.CssSelector("td"));
-            var updatedName = cells[1].Text; // Name column
+            var updatedName = cells[1].Text; 
 
             Assert.That(updatedName, Is.EqualTo("UpdatedShip"));
         }
